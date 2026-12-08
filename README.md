@@ -180,7 +180,7 @@ You can use the following credentials to test the application:
 
 - **Email:** ganesh620671@gmail.com
 - **Password:** Ganesh@12345
-- **Live URL:** https://optionlens-eight.vercel.app/dashboard
+- **Live URL:** https://optionlens-eight.vercel.app
 
 ## Sample Data
 
