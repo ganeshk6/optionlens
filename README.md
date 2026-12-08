@@ -94,7 +94,7 @@ Make sure you have installed:
 ### Clone the Repository
 
 ```bash
-git clone <YOUR_GITHUB_REPOSITORY_URL>
+git clone https://github.com/ganeshk6/optionlens.git
 cd optionlens
 ```
 
@@ -178,8 +178,9 @@ Check the respective `package.json` files for the available scripts and run the 
 
 You can use the following credentials to test the application:
 
-- **Email:** your-demo-email@example.com
-- **Password:** your-demo-password
+- **Email:** ganesh620671@gmail.com
+- **Password:** Ganesh@12345
+- **Live URL:** https://optionlens-eight.vercel.app/dashboard
 
 ## Sample Data
 
