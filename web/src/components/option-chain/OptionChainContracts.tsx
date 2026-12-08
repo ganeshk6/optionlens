@@ -60,7 +60,7 @@ const OptionChainContracts = ({
 
         return result;
     }, [contracts, filter, search, sortOrder]);
-    console.log(contracts)
+    
     return (
         <div className="overflow-hidden rounded-xl border border-zinc-800 bg-zinc-900/50">
             <div className="space-y-4 border-b border-zinc-800 p-4">
