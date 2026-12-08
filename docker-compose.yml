@@ -1,0 +1,75 @@
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: optionlens-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: optionlens
+      POSTGRES_PASSWORD: optionlens_password
+      POSTGRES_DB: optionlens
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U optionlens -d optionlens"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  mongo:
+    image: mongo:8
+    container_name: optionlens-mongo
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build:
+      context: ./api
+      dockerfile: Dockerfile
+    container_name: optionlens-api
+    restart: unless-stopped
+    ports:
+      - "3001:3001"
+    environment:
+      PORT: 3001
+      NODE_ENV: development
+      CLIENT_URL: http://localhost:3000
+      DATABASE_URL: postgresql://optionlens:optionlens_password@postgres:5432/optionlens
+      MONGODB_URL: mongodb://mongo:27017/optionlens
+      JWT_SECRET: docker_development_secret
+      AI_PROVIDER: mock
+    depends_on:
+      postgres:
+        condition: service_healthy
+      mongo:
+        condition: service_healthy
+
+  
+  web:
+    build:
+      context: ./web
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: http://localhost:3001/api
+    container_name: optionlens-web
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      NEXT_PUBLIC_API_URL: http://localhost:3001/api
+    depends_on:
+      - api
+
+volumes:
+  postgres_data:
+  mongo_data:
